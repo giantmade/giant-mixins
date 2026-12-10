@@ -74,3 +74,6 @@ fixable = ["ALL"]
 [tool.ruff.lint.isort]
 combine-as-imports = true
 force-sort-within-sections = true
+
+[tool.ruff.lint.per-file-ignores]
+"mixins/models.py" = ["E501"]
