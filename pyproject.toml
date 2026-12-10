@@ -68,7 +68,7 @@ exclude = ["migrations"]
 
 
 [tool.ruff.lint]
-select = ["E", "F", "I"]
+select = ["E", "F", "I"]  # E: pycodestyle, F: pyflakes, I: isort
 fixable = ["ALL"]
 
 [tool.ruff.lint.isort]
