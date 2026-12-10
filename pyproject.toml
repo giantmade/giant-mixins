@@ -41,10 +41,10 @@ Repository = "https://github.com/giantmade/giant-mixins"
 [dependency-groups]
 dev = [
     "pytest>=7,<8",
-    "black>=22,<23",
     "django>=3,<4",
     "django-polymorphic>=3,<4",
     "setuptools<81",
+    "ruff>=0.17.6",
 ]
 
 [build-system]
@@ -60,3 +60,20 @@ include = [
     "LICENSE",
     "README.md",
 ]
+
+[tool.ruff]
+line-length = 99
+target-version = "py39"
+exclude = ["migrations"]
+
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]  # E: pycodestyle, F: pyflakes, I: isort
+fixable = ["ALL"]
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+force-sort-within-sections = true
+
+[tool.ruff.lint.per-file-ignores]
+"mixins/models.py" = ["E501"]

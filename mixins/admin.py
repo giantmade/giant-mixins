@@ -25,9 +25,7 @@ class CSVAdminMixin(admin.ModelAdmin):
         if hasattr(self, "csv_fields"):
             return self.csv_fields
         elif hasattr(self, "csv_excluded_fields"):
-            return [
-                field for field in model_fields if field not in self.csv_excluded_fields
-            ]
+            return [field for field in model_fields if field not in self.csv_excluded_fields]
         else:
             return model_fields
 
@@ -40,9 +38,7 @@ class CSVAdminMixin(admin.ModelAdmin):
         date = timezone.now().date()
 
         response = HttpResponse(content_type="text/csv")
-        response[
-            "Content-Disposition"
-        ] = f"attachment; filename={model_name}-{date}.csv"
+        response["Content-Disposition"] = f"attachment; filename={model_name}-{date}.csv"
         writer = csv.writer(response)
 
         # Build a list of headers for the csv

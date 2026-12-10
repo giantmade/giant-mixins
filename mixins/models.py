@@ -4,7 +4,6 @@ from django.core.validators import URLValidator
 from django.db import models
 from django.db.models.functions import Now
 from django.utils import timezone
-
 from filer.fields.file import FilerFileField
 
 from .fields import AutoDateTimeField
@@ -123,9 +122,7 @@ class URLMixin(models.Model):
     # the URLMixin attempts to be loaded
     from cms.models.fields import PageField
 
-    external_url = models.URLField(
-        blank=True, help_text="Overrides the internal link if set"
-    )
+    external_url = models.URLField(blank=True, help_text="Overrides the internal link if set")
     internal_link = PageField(related_name="+", blank=True, null=True)
     file = FilerFileField(
         related_name="%(app_label)s_%(class)s_files",
@@ -159,4 +156,3 @@ class URLMixin(models.Model):
             return self.file.url
         except AttributeError:
             return ""
-
